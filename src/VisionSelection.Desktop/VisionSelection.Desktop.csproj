@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    VisionSelection.Desktop —— Windows / macOS / Linux 桌面宿主（AwAUI.Desktop.App）。
+    产出 VisionSelection.exe / VisionSelection（可执行文件），共享界面来自 VisionSelection.App。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>VisionSelection.Desktop</RootNamespace>
+    <AssemblyName>VisionSelection</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AwAUIUseMarkup>false</AwAUIUseMarkup>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Version>1.0.0</Version>
+    <Product>VisionSelection</Product>
+    <AssemblyTitle>VisionSelection · 机器视觉方案选型台</AssemblyTitle>
+    <Description>VisionSelection 机器视觉方案选型台（桌面版）</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AwAUI 桌面入口（运行时 + 标准控件 + Fluent 基线）与 AwA.Arc 设计系统 -->
+    <PackageReference Include="AwAUI.Desktop.App" Version="0.3.8" />
+    <PackageReference Include="AwAUI.Arc" Version="0.3.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionSelection.App\VisionSelection.App.csproj" />
+  </ItemGroup>
+
+</Project>

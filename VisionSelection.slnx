@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/VisionSelection.Core/VisionSelection.Core.csproj" />
+    <Project Path="src/VisionSelection.App/VisionSelection.App.csproj" />
+    <Project Path="src/VisionSelection.Desktop/VisionSelection.Desktop.csproj" />
+    <Project Path="src/VisionSelection.Browser/VisionSelection.Browser.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/VisionSelection.Core.Tests/VisionSelection.Core.Tests.csproj" />
+    <Project Path="tests/VisionSelection.App.Tests/VisionSelection.App.Tests.csproj" />
+  </Folder>
+</Solution>

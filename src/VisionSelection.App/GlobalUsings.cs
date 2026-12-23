@@ -1,0 +1,16 @@
+global using System;
+global using System.Collections.Generic;
+global using System.Globalization;
+global using System.IO;
+global using System.Linq;
+global using System.Threading.Tasks;
+global using AwA.Arc;
+global using AwAUI;
+global using AwAUI.Graphics;
+global using AwAUI.Svg;
+global using AwAUI.UI;
+global using VisionSelection.Core;
+global using Button = AwA.Arc.Button;
+global using Input = AwA.Arc.Input;
+global using Icon = AwAUI.UI.Icon;
+global using Svg = AwAUI.UI.Svg;

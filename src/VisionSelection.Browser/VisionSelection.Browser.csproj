@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+
+  <!--
+    VisionSelection.Browser —— WebAssembly（浏览器）宿主。
+    产出静态站点（wwwroot：index.html / main.js / dotnet.js / .wasm / 中文字体等），
+    可由任意静态文件服务器托管；界面与计算引擎完全复用 VisionSelection.App / VisionSelection.Core。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>VisionSelection.Browser</RootNamespace>
+    <AssemblyName>VisionSelection.Browser</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- 核心引擎使用反射式 System.Text.Json 读写模型与内嵌器件库；浏览器裁剪/特性开关下必须保留反射 -->
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <PublishTrimmed>false</PublishTrimmed>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AwAUIUseMarkup>false</AwAUIUseMarkup>
+    <Version>1.0.0</Version>
+    <Product>VisionSelection</Product>
+    <AssemblyTitle>VisionSelection · 机器视觉方案选型台</AssemblyTitle>
+    <Description>VisionSelection 机器视觉方案选型台（WebAssembly 版）</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AwAUI.Browser.App" Version="0.3.8" />
+    <PackageReference Include="AwAUI.Arc" Version="0.3.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- wwwroot 下的 index.html / main.js / fonts（Noto Sans SC，SIL OFL 1.1）由 WebAssembly SDK 默认随站点发布 -->
+    <ProjectReference Include="..\VisionSelection.App\VisionSelection.App.csproj" />
+  </ItemGroup>
+
+</Project>

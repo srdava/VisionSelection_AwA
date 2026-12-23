@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>VisionSelection.Core</RootNamespace>
+    <AssemblyName>VisionSelection.Core</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 器件库与 3D 传感器数据以嵌入资源形式随程序集分发（原生 AOT 友好） -->
+    <EmbeddedResource Include="Data\catalog.json" LogicalName="VisionSelection.Core.Data.catalog.json" />
+    <EmbeddedResource Include="Data\vision3d.json" LogicalName="VisionSelection.Core.Data.vision3d.json" />
+  </ItemGroup>
+
+</Project>

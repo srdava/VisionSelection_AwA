@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    VisionSelection.App —— 跨宿主共享的 AwAUI + AwA.Arc 用户界面库。
+    本工程不包含任何平台入口（桌面 / 浏览器各自有独立的 head 工程），
+    只依赖平台中立的 AwAUI 运行时与 AwAUI.Arc 设计系统。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <RootNamespace>VisionSelection.App</RootNamespace>
+    <AssemblyName>VisionSelection.App</AssemblyName>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AwAUIUseMarkup>false</AwAUIUseMarkup>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- AwAUI 平台中立运行时（控件、布局、图形、SVG、图像解码）与 AwA.Arc 设计系统 -->
+    <PackageReference Include="AwAUI" Version="0.3.8" />
+    <PackageReference Include="AwAUI.Arc" Version="0.3.4" />
+    <PackageReference Include="AwAUI.Svg" Version="0.3.8" />
+    <PackageReference Include="AwAUI.Imaging" Version="0.3.8" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\VisionSelection.Core\VisionSelection.Core.csproj" />
+  </ItemGroup>
+
+</Project>

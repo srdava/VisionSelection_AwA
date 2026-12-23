@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+.workbuddy/
+*.user
+*.suo
+artifacts/
+TestResults/
