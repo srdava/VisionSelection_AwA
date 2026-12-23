@@ -156,6 +156,28 @@ public static class Program
             Check("svg generation", false, ex.Message);
         }
 
+        // 持久化快照 JSON 往返（源生成元数据）：序列化 → 反序列化 → 再序列化，文本必须逐字节一致
+        try
+        {
+            var state = new PersistedState
+            {
+                Projects = [new VisionProject { Id = "p-json", Name = "往返测试·中文与符号 <>&+", Stations = [new VisionStation { Id = "s-json" }] }],
+                ActiveProjectId = "p-json",
+                ActiveStationId = "s-json",
+                Catalog = CatalogData.CloneCatalog(CatalogData.DefaultCatalog),
+                DarkMode = true,
+            };
+            var json1 = WorkbenchJson.Serialize(state);
+            var json2 = WorkbenchJson.Serialize(WorkbenchJson.Deserialize(json1)!);
+            Check("persisted json roundtrip", json1 == json2, $"len {json1.Length} vs {json2.Length}");
+            Check("persisted json camelCase keys", json1.Contains("\"catalogVersion\"", StringComparison.Ordinal) && json1.Contains("\"activeProjectId\"", StringComparison.Ordinal));
+            Check("persisted json keeps non-ascii", json1.Contains("往返测试·中文", StringComparison.Ordinal) && !json1.Contains("\\u", StringComparison.Ordinal));
+        }
+        catch (Exception ex)
+        {
+            Check("persisted json roundtrip", false, ex.ToString());
+        }
+
         Console.WriteLine(_fail == 0 ? "\nALL PASS" : $"\n{_fail} FAILED");
         return _fail == 0 ? 0 : 1;
     }

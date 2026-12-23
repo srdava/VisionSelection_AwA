@@ -1,4 +1,5 @@
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace VisionSelection.App;
 
@@ -308,13 +309,13 @@ public static class Ui
 
     // ------------------------------------------------------------------ enum JSON key helpers
     public static string EnumKey<T>(T value) where T : struct, Enum =>
-        JsonSerializer.Serialize(value, JsonDefaults.Options).Trim('"');
+        JsonSerializer.Serialize(value, (JsonTypeInfo<T>)JsonDefaults.Options.GetTypeInfo(typeof(T))).Trim('"');
 
     public static bool TryParseEnum<T>(string key, out T value) where T : struct, Enum
     {
         try
         {
-            value = JsonSerializer.Deserialize<T>("\"" + key + "\"", JsonDefaults.Options);
+            value = JsonSerializer.Deserialize("\"" + key + "\"", (JsonTypeInfo<T>)JsonDefaults.Options.GetTypeInfo(typeof(T)));
             return true;
         }
         catch

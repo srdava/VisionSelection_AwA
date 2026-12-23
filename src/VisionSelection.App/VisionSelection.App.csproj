@@ -13,6 +13,9 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <AwAUIUseMarkup>false</AwAUIUseMarkup>
+    <!-- JSON 全部走源生成：关闭反射式序列化并启用 AOT 分析器，裁剪 / AOT 问题在编译期暴露 -->
+    <JsonSerializerIsReflectionEnabledByDefault>false</JsonSerializerIsReflectionEnabledByDefault>
+    <EnableAotAnalyzer>true</EnableAotAnalyzer>
   </PropertyGroup>
 
   <ItemGroup>

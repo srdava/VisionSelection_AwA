@@ -152,7 +152,7 @@ public sealed class WorkbenchStore
         {
             var raw = Persistence.Load();
             if (string.IsNullOrEmpty(raw)) return CreateInitialState();
-            var parsed = JsonDefaults.Deserialize<PersistedState>(raw);
+            var parsed = WorkbenchJson.Deserialize(raw);
             if (parsed is null || parsed.Projects.Count == 0) return CreateInitialState();
 
             var fallback = CreateInitialState();
@@ -185,7 +185,7 @@ public sealed class WorkbenchStore
     {
         try
         {
-            Persistence.Save(JsonDefaults.Serialize(state));
+            Persistence.Save(WorkbenchJson.Serialize(state));
         }
         catch
         {

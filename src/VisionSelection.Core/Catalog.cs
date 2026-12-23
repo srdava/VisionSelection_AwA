@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Text.Json;
+using System.Text.Json.Serialization.Metadata;
 
 namespace VisionSelection.Core;
 
@@ -28,7 +29,7 @@ public static class CatalogData
     static HardwareCatalog LoadHardwareCatalog()
     {
         var json = ReadResource("VisionSelection.Core.Data.catalog.json");
-        var catalog = JsonSerializer.Deserialize<HardwareCatalog>(json, JsonDefaults.Options)
+        var catalog = JsonDefaults.Deserialize<HardwareCatalog>(json)
             ?? throw new InvalidOperationException("Failed to parse embedded hardware catalog.");
         return new HardwareCatalog
         {
@@ -42,8 +43,8 @@ public static class CatalogData
     {
         var json = ReadResource("VisionSelection.Core.Data.vision3d.json");
         using var doc = JsonDocument.Parse(json);
-        var sensors = doc.RootElement.GetProperty("sensors").Deserialize<List<Sensor3DSpec>>(JsonDefaults.Options) ?? [];
-        var presets = doc.RootElement.GetProperty("presets").Deserialize<List<Preset3D>>(JsonDefaults.Options) ?? [];
+        var sensors = doc.RootElement.GetProperty("sensors").Deserialize((JsonTypeInfo<List<Sensor3DSpec>>)JsonDefaults.Options.GetTypeInfo(typeof(List<Sensor3DSpec>))) ?? [];
+        var presets = doc.RootElement.GetProperty("presets").Deserialize((JsonTypeInfo<List<Preset3D>>)JsonDefaults.Options.GetTypeInfo(typeof(List<Preset3D>))) ?? [];
         return (sensors, presets);
     }
 
