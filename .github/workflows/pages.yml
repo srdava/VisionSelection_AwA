@@ -8,6 +8,15 @@ on:
       - "VisionSelection.slnx"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      aot:
+        description: "提前编译（AOT）：运行更快，构建更慢"
+        type: boolean
+        default: true
+      deploy:
+        description: "构建后部署到 GitHub Pages（关闭则只生成构建产物供下载验证）"
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -30,11 +39,24 @@ jobs:
         with:
           dotnet-version: "11.0.x"
 
+      # WebAssembly AOT 需要 wasm-tools 工作负载（含 Emscripten），首次安装约数分钟
+      - name: Install wasm-tools workload
+        if: github.event_name == 'push' || inputs.aot
+        run: dotnet workload install wasm-tools
+
       - name: Publish WebAssembly site
-        run: >
-          dotnet publish src/VisionSelection.Browser/VisionSelection.Browser.csproj
-          -c Release -p:Version=1.0.0
-          -o artifacts/publish/browser
+        run: |
+          EXTRA=""
+          if [ "${{ github.event_name == 'push' || inputs.aot }}" = "true" ]; then EXTRA="-p:RunAOTCompilation=true"; fi
+          dotnet publish src/VisionSelection.Browser/VisionSelection.Browser.csproj \
+            -c Release -p:Version=1.0.0 $EXTRA \
+            -o artifacts/publish/browser
+
+      - name: Report site size
+        run: |
+          du -sh artifacts/publish/browser/wwwroot
+          find artifacts/publish/browser/wwwroot -name '*.br' -printf '%s\n' | awk '{s+=$1} END{printf "brotli payload: %.2f MB\n", s/1048576}'
+          find artifacts/publish/browser/wwwroot -name '*.wasm' | wc -l | xargs echo "wasm files:"
 
       - name: Prepare Pages artifact
         run: |
@@ -42,16 +64,26 @@ jobs:
           cp -r artifacts/publish/browser/wwwroot/. site/
           touch site/.nojekyll
 
+      - name: Upload site as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: wasm-site
+          path: site
+          retention-days: 7
+
       - name: Configure Pages
+        if: github.event_name == 'push' || inputs.deploy
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: github.event_name == 'push' || inputs.deploy
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
   deploy:
     needs: build
+    if: github.event_name == 'push' || inputs.deploy
     runs-on: ubuntu-latest
     environment:
       name: github-pages
