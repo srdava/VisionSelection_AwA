@@ -7,6 +7,18 @@
 源码仓库：<https://github.com/srdava/VisionSelection_AwA>
 发行页面：<https://github.com/srdava/VisionSelection_AwA/releases>
 
+**目录**
+
+- [1. 项目定位](#1-项目定位)
+- [2. 核心能力概览](#2-核心能力概览)
+- [3. 技术架构](#3-技术架构)
+- [4. 版本与发布](#4-版本与发布)
+- [5. 数据与隐私](#5-数据与隐私)
+- [6. 质量与验证](#6-质量与验证)
+- [7. 第三方组件与致谢](#7-第三方组件与致谢)
+- [8. 常见问题 FAQ](#8-常见问题-faq)
+- [9. 相关链接](#9-相关链接)
+
 ---
 
 ## 1. 项目定位
@@ -115,3 +127,46 @@ VisionSelection.Browser   WebAssembly 宿主（AwAUI.Browser.App，WebGL2 / 软�
 - 原始 VisionSelection 项目（React Web 工作台 + 微信小程序 + TypeScript 引擎）的计算模型、文案与交互设计为本重写版的直接依据。
 
 本项目源码目前未附开源许可证文件；如需再分发或商用，请先确认仓库是否补充 `LICENSE`。
+
+---
+
+## 8. 常见问题 FAQ
+
+**Q：使用需要联网、注册账号或后端服务吗？**
+不需要。桌面版与 WebAssembly 版均为纯前端 / 本地运行，无登录、无接口调用、无遥测；WebAssembly 版只需一个静态文件服务器托管站点文件。
+
+**Q：桌面版需要预先安装 .NET 运行时吗？**
+不需要。Release 提供的 `win-x64` 包是自包含单文件发布，解压后直接运行 `VisionSelection.exe`；仅从源码构建时需要 .NET SDK 11。
+
+**Q：WebAssembly 版为什么压缩包约 57.7 MB、首次加载偏慢？**
+包内包含未裁剪的 .NET WebAssembly 运行时、AwAUI / AwA.Arc / Core 程序集、约 8.3 MB 的 Noto Sans SC 中文字体，以及 `.br` / `.gz` 预压缩副本。首次访问需下载并初始化运行时与字体，之后由浏览器缓存；后续如改为源生成 JSON 序列化并启用裁剪，体积可进一步下降。
+
+**Q：WebAssembly 版双击 `index.html` 为什么空白或报错？**
+浏览器会拦截 `file://` 下的 ES 模块与 WebAssembly 加载。请通过 HTTP(S) 静态服务器访问解压目录（例如 `python -m http.server 8137 --bind 127.0.0.1` 后打开 `http://127.0.0.1:8137/`）。
+
+**Q：数据保存在哪里？如何备份或重置？**
+- 桌面版：`%APPDATA%\VisionSelectionAwA\workbench.json`（整份工作台 JSON 快照，可复制备份；删除后重建默认示例项目与器件库）。
+- WebAssembly 版：当前站点的 `localStorage["vision-selection-workbench-v1"]`；清除站点数据即重置。跨设备迁移请用导出功能（Excel / Word / HTML / Markdown / CSV）。
+
+**Q：内置器件参数可以直接用于采购吗？**
+不可以直接作为采购依据。内嵌相机 / 镜头 / 光源参数为示例级数据，用于方案阶段的量级估算与横向对比；实际选型请以厂商最新规格书与打样验证为准（工作台内已提供校核清单、风险提示与打样 Checklist）。
+
+**Q：支持 macOS、Linux 或手机浏览器吗？**
+界面层基于 AwAUI 跨平台宿主，代码可在 macOS / Linux 桌面运行，按 `README.md` 的发布命令改用对应 RID 即可自行构建；官方当前发布 `win-x64` 与 WebAssembly 产物。WebAssembly 版按桌面横向布局设计，建议窗口宽度 ≥ 1280px，不建议手机竖屏使用。
+
+**Q：原微信小程序端的功能去哪了？**
+小程序不再单独维护，其能力已并入共享工作台：极速选型 → 典型工况模板 + 实时核算；器件库 → 器件库管理弹窗；已存方案 → 多工位项目与持久化；光路简图 → 2D 光路矢量图；长图分享 → 打印版 HTML 报告 / Markdown 导出。详见 [`重写对照说明.md`](重写对照说明.md)。
+
+**Q：为什么仓库没有 `LICENSE`？**
+当前仓库未附项目级开源许可证（第三方字体与组件遵循各自许可，Noto Sans SC 的 OFL 文本随包附带）。如需再分发、修改或商用，请先在仓库补充明确的 `LICENSE`。
+
+---
+
+## 9. 相关链接
+
+- [README.md](../README.md) — 功能、使用方式、从源码构建与发布、工程结构、已知限制
+- [CHANGELOG.md](../CHANGELOG.md) — 版本更新记录
+- [C# 桌面版 v1.0.0 更新说明](releases/desktop-v1.0.0.md) / [WebAssembly 版 v1.0.0 更新说明](releases/wasm-v1.0.0.md)
+- [重写对照说明](重写对照说明.md) — 原 React / 微信小程序项目与本项目的逐项映射
+- 发行下载：<https://github.com/srdava/VisionSelection_AwA/releases>
+- AwAUI 官方文档：<https://awaui.com/>
