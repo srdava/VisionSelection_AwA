@@ -5,6 +5,12 @@
 
 VisionSelection 原为「React 19 Web 工作台 + 微信小程序 + TypeScript 共享引擎」的 Monorepo，本项目以 AwAUI 从零重写：计算引擎（`VisionSelection.Core`）逐函数移植自原 `packages/core`，并通过与原 TypeScript 引擎输出逐字段比对的 53 项金标准测试；界面全部采用 AwA.Arc 组件与语义 token，保留原三栏工作台、KPI 条、2D 光路、像素仿真、3D 选型等核心视图与交互。
 
+## 主界面
+
+![VisionSelection 主界面：左侧需求 Inspector、中间 KPI 与 2D 光路工作区、右侧方案与 BOM](docs/images/screenshot-main.png)
+
+_C# 桌面版 v1.0.0 主界面（1920×1080，浅色主题，默认示例项目「铝壳表面划痕检测」，当前工作区为 2D 光路）：左栏为需求输入 Inspector，中栏顶部为 5 格 KPI 实时核算、下方为中心工作区（2D 光路 / 规格对比 / 进光误差链 / 硬件反推 / 像素仿真 / 曲线 / 公式边界），右栏为三档方案与工位 BOM。_
+
 - 项目主页 / 源码：<https://github.com/srdava/VisionSelection_AwA>
 - **在线体验（WebAssembly 版，GitHub Pages）**：<https://srdava.github.io/VisionSelection_AwA/>
 - 关于项目：见 [`docs/ABOUT.md`](docs/ABOUT.md)；原项目 → 新项目对照见 [`docs/重写对照说明.md`](docs/重写对照说明.md)；版本更新记录见 [`CHANGELOG.md`](CHANGELOG.md)。
@@ -135,6 +141,7 @@ VisionSelection_AwA/
 ├── CHANGELOG.md                       # 版本更新记录（1.0.0）
 ├── docs/
 │   ├── ABOUT.md                       # 项目 About 说明（定位、架构、适用场景、版本）
+│   ├── images/screenshot-main.png     # 主界面截图（桌面版 1920×1080）
 │   ├── 重写对照说明.md                 # 原项目 → 新项目文件 / 视图 / 交互 / 样式对照
 │   └── releases/                      # 两个 Release 的更新说明原文
 │       ├── desktop-v1.0.0.md
