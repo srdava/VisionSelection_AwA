@@ -25,6 +25,11 @@
 - WebAssembly 首次实机验证通过：Chrome 中完整渲染工作台与 2D 光路、中文显示正常、`localStorage` 持久化生效。
 - 桌面版新增 win-x64 自包含单文件发布配置（`PublishSingleFile` + `IncludeNativeLibrariesForSelfExtract`）。
 
+### 发布与展示
+
+- 启用 GitHub Pages 并新增 `.github/workflows/pages.yml`：`main` 分支更新时自动执行 `dotnet publish -c Release` 并部署 WebAssembly 站点。
+- 在线体验地址：<https://srdava.github.io/VisionSelection_AwA/>（Chrome 实测完整渲染与 `localStorage` 持久化正常）。
+
 ### 测试
 
 - `tests/VisionSelection.Core.Tests`：53/53 项金标准一致性测试通过。

@@ -6,7 +6,10 @@
 VisionSelection 原为「React 19 Web 工作台 + 微信小程序 + TypeScript 共享引擎」的 Monorepo，本项目以 AwAUI 从零重写：计算引擎（`VisionSelection.Core`）逐函数移植自原 `packages/core`，并通过与原 TypeScript 引擎输出逐字段比对的 53 项金标准测试；界面全部采用 AwA.Arc 组件与语义 token，保留原三栏工作台、KPI 条、2D 光路、像素仿真、3D 选型等核心视图与交互。
 
 - 项目主页 / 源码：<https://github.com/srdava/VisionSelection_AwA>
+- **在线体验（WebAssembly 版，GitHub Pages）**：<https://srdava.github.io/VisionSelection_AwA/>
 - 关于项目：见 [`docs/ABOUT.md`](docs/ABOUT.md)；原项目 → 新项目对照见 [`docs/重写对照说明.md`](docs/重写对照说明.md)；版本更新记录见 [`CHANGELOG.md`](CHANGELOG.md)。
+
+> 在线站点由 GitHub Actions 工作流 [`.github/workflows/pages.yml`](.github/workflows/pages.yml) 在 `main` 分支更新时自动构建并部署；也可下载下方 WebAssembly Release 产物部署到任意自有静态服务器（无需 GitHub Pages）。
 
 ---
 
@@ -58,6 +61,8 @@ a3c2aa4543fbb3497b0539bb40365451b6b2453e50c151c9ae4dc97c3406c5b3  VisionSelectio
 4. 数据持久化位置：`%APPDATA%\VisionSelectionAwA\workbench.json`；删除该文件即恢复默认示例项目与器件库。
 
 ### WebAssembly 浏览器版
+
+> 想先看效果：直接打开 GitHub Pages 在线版 <https://srdava.github.io/VisionSelection_AwA/>（无需下载或部署）。
 
 1. 从 [wasm-v1.0.0 Release](https://github.com/srdava/VisionSelection_AwA/releases/tag/wasm-v1.0.0) 下载 `VisionSelection-WebAssembly-1.0.0.zip` 并解压，得到站点根目录（`index.html`、`main.js`、`_framework/`、`_content/`、`fonts/`）。
 2. 将解压目录部署到任意静态文件服务器（HTTPS 或 localhost）作为站点根目录；**不要以 `file://` 直接双击 `index.html`**，浏览器会拦截模块脚本与 WebAssembly 加载。
@@ -165,6 +170,8 @@ VisionSelection_AwA/
 │       ├── BrowserLocalStoragePersistence.cs
 │       ├── VisionSelection.Browser.csproj
 │       └── wwwroot/                   # index.html / main.js / fonts（Noto Sans SC 与 OFL 许可证）
+├── .github/
+│   └── workflows/pages.yml            # CI：构建 WebAssembly 站点并部署到 GitHub Pages（main 更新触发）
 ├── tests/
 │   ├── VisionSelection.Core.Tests/    # golden.json 逐字段一致性测试（53 项）
 │   └── VisionSelection.App.Tests/     # 导出物 / SVG 冒烟测试
@@ -211,6 +218,7 @@ VisionSelection_AwA/
 ## 相关文档
 
 - [`docs/ABOUT.md`](docs/ABOUT.md) — 项目 About：定位、目标用户、核心能力、技术架构、版本与发布说明
+- **在线版**：<https://srdava.github.io/VisionSelection_AwA/> — GitHub Pages 托管的 WebAssembly 版（CI 自动部署）
 - [`CHANGELOG.md`](CHANGELOG.md) — 版本更新记录
 - [`docs/releases/desktop-v1.0.0.md`](docs/releases/desktop-v1.0.0.md) / [`docs/releases/wasm-v1.0.0.md`](docs/releases/wasm-v1.0.0.md) — 两个 Release 的更新说明
 - [`docs/重写对照说明.md`](docs/重写对照说明.md) — 原 React / 小程序项目与本项目的逐项对照

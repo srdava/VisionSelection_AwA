@@ -4,6 +4,8 @@
 
 VisionSelection 机器视觉方案选型台的 WebAssembly 发行版：与 C# 桌面版共享同一套界面、计算引擎与导出器，基于 **AwAUI 0.3.8（`AwAUI.Browser.App`）+ AwA.Arc 0.3.4** 运行于浏览器 `<canvas>`，随包内置 Noto Sans SC 中文字体，无需任何后端服务。
 
+> **在线体验：** <https://srdava.github.io/VisionSelection_AwA/>（GitHub Pages 托管，由 `.github/workflows/pages.yml` 在 `main` 更新时自动构建部署；也可按下方步骤下载离线部署到自有静态服务器）。
+
 ## 下载
 
 | 文件 | 大小 | SHA-256 |

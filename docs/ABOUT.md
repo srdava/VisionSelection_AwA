@@ -5,6 +5,7 @@
 
 当前版本：**1.0.0**（2026-12-23）
 源码仓库：<https://github.com/srdava/VisionSelection_AwA>
+**在线体验（WebAssembly 版，GitHub Pages）**：<https://srdava.github.io/VisionSelection_AwA/>
 发行页面：<https://github.com/srdava/VisionSelection_AwA/releases>
 
 **目录**
@@ -94,6 +95,8 @@ VisionSelection.Browser   WebAssembly 宿主（AwAUI.Browser.App，WebGL2 / 软�
 | **WebAssembly 版 1.0.0** | `wasm-v1.0.0` | `VisionSelection-WebAssembly-1.0.0.zip` | 解压后为静态站点（`wwwroot` 内容），部署到任意 HTTP(S) 静态服务器即可访问；中文字体已内置 |
 
 两个版本功能一致，均不依赖网络服务。发行包校验和见各 Release 的 `SHA256SUMS.txt` 与根目录 README。完整变更记录见 [`CHANGELOG.md`](../CHANGELOG.md)。
+
+**在线访问**：WebAssembly 版不仅可从 Release 下载部署，也已通过 GitHub Pages 在线托管：<https://srdava.github.io/VisionSelection_AwA/>。站点由 `.github/workflows/pages.yml` 在 `main` 更新时自动构建（`dotnet publish -c Release`）并发布，也可在仓库 Actions 页面手动触发；访问者无需安装任何运行环境。
 
 ### 版本命名
 
