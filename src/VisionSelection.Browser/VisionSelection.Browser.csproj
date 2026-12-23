@@ -13,9 +13,8 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <InvariantGlobalization>true</InvariantGlobalization>
-    <!-- 核心引擎使用反射式 System.Text.Json 读写模型与内嵌器件库；浏览器裁剪/特性开关下必须保留反射 -->
-    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
-    <PublishTrimmed>false</PublishTrimmed>
+    <!-- JSON 已改源生成：发布时裁剪未使用的框架程序集（默认 TrimMode=partial），反射式序列化保持关闭 -->
+    <PublishTrimmed>true</PublishTrimmed>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <AwAUIUseMarkup>false</AwAUIUseMarkup>
     <Version>1.0.0</Version>

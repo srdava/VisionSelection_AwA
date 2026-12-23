@@ -13,6 +13,8 @@
     <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <AwAUIUseMarkup>false</AwAUIUseMarkup>
+    <!-- 发布时裁剪未使用的框架程序集（JSON 已改源生成，裁剪安全）；默认 TrimMode=partial -->
+    <PublishTrimmed>true</PublishTrimmed>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Version>1.0.0</Version>
     <Product>VisionSelection</Product>
